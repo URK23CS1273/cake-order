@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cake Order Bill</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f5f0;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .box {
+      background: #fff;
+      padding: 20px;
+      width: 350px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    h2 { color: #b34700; }
+    label { display: block; margin: 10px 0 5px; }
+    select, input {
+      width: 90%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #b34700;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #e65c00; }
+    #bill { margin-top: 15px; color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Cake Order Bill</h2>
+    <label>Choose Cake:</label>
+    <select id="cake">
+      <option value="500">Chocolate (₹500)</option>
+      <option value="450">Vanilla (₹450)</option>
+      <option value="550">Red Velvet (₹550)</option>
+      <option value="600">Black Forest (₹600)</option>
+    </select>
+
+    <label>Quantity:</label>
+    <input type="number" id="qty" value="1" min="1">
+
+    <button onclick="calculateBill()">Get Bill</button>
+    <div id="bill"></div>
+  </div>
+
+  <script>
+    function calculateBill() {
+      let price = parseInt(document.getElementById("cake").value);
+      let qty = parseInt(document.getElementById("qty").value) || 0;
+      let total = price * qty;
+
+      document.getElementById("bill").innerHTML = 
+        "Total Amount: ₹" + total;
+    }
+  </script>
+</body>
+</html>
